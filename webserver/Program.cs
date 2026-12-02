@@ -14,7 +14,8 @@ while (true) {
         StreamWriter writer = new StreamWriter(ns);
         string? line = reader.ReadLine();
         Console.WriteLine("Received: " + line);
-        writer.WriteLine("HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\n" + DateTime.Now.ToString());
+        string html = File.ReadAllText("wwwroot/index.html");
+        writer.WriteLine("HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n" + html);
         writer.Flush();
         reader.Close();
         ns.Close();
