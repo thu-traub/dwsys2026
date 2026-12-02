@@ -28,8 +28,11 @@ while (true) {
             return;
         }
         //string html = File.ReadAllText(filename);
+        string mimeType = "text/html";
+        if (filename.EndsWith(".webp"))
+            mimeType = "image/webp";
         byte[] bytes = File.ReadAllBytes(filename);
-        byte[] header = System.Text.Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n");
+        byte[] header = System.Text.Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nContent-Type: " + mimeType + "\r\n\r\n");
         ns.Write(header, 0, header.Length);
         ns.Write(bytes, 0, bytes.Length);
         ns.Flush();
