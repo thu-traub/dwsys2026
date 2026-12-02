@@ -13,8 +13,21 @@ while (true) {
         StreamReader reader = new StreamReader(ns);
         StreamWriter writer = new StreamWriter(ns);
         string? line = reader.ReadLine();
+        string[] parts = line?.Split(' ') ?? Array.Empty<string>();
+        string filename = parts[1];
+        if (filename == "/")
+            filename = "/index.html";
+        filename = "wwwroot" + filename;
         Console.WriteLine("Received: " + line);
-        string html = File.ReadAllText("wwwroot/index.html");
+        if (!File.Exists(filename)) {
+            writer.WriteLine("HTTP/1.1 404 Not Found\r\nContent-Type: text/html\r\n\r\n<h1>404 Not Found</h1>");
+            writer.Flush();
+            reader.Close();
+            ns.Close();
+            client.Close();
+            return;
+        }
+        string html = File.ReadAllText(filename);
         writer.WriteLine("HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n" + html);
         writer.Flush();
         reader.Close();
