@@ -1,0 +1,14 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<form method="get">
+    <input type="text" name="lastname" /><br/>
+    <input type="text" name="firstname" /><br/>
+    <button type="submit">Submit</button>
+</form>
+
+<p>@Model.person.lastname</p>
+<p>@Model.person.firstname</p>

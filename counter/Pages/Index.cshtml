@@ -1,0 +1,13 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<form method="post">
+    <input type="hidden" name="Counter" value="@Model.Counter" />
+    <input type="submit" value="Submit" />
+</form>
+
+<hr />
+<p>Counter value: @Model.Counter</p>
