@@ -5,16 +5,19 @@ namespace counter.Pages;
 
 public class IndexModel : PageModel
 {
-
-    [BindProperty]
+    private int? cnt;
     public int Counter {set; get;}
-    const string CookieName = "cnt";
-    public void OnGet()
+    const string SessionKey = "cnt";
+    public void OnGet(int counter)
     {
+        Counter = counter + 1;
     }
 
     public void OnPost()
     {
-        ++Counter;
+            cnt = HttpContext.Session.GetInt32(SessionKey);
+            if (cnt == null) cnt = 0;
+            Counter = cnt.Value + 1;
+            HttpContext.Session.SetInt32(SessionKey, Counter);        
     }
 }
