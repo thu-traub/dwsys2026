@@ -2,7 +2,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
-builder.Services.AddSingleton<ITime, TimeService>();
+builder.Services.AddScoped<ITime, TimeService>();
 var app = builder.Build();
 
 app.UseRouting();

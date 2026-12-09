@@ -1,4 +1,4 @@
 public interface ITime
 {
-    string CurrentTime();
+    string CurrentTime { set; get; }
 }

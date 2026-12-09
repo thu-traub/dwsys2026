@@ -1,7 +1,8 @@
 public class TimeService : ITime
 {
-    public string CurrentTime()
+    public string CurrentTime { set; get; } = DateTime.Now.ToString();
+    public TimeService(ILogger<TimeService> logger)
     {
-        return DateTime.Now.ToString();
+        logger.LogInformation("TimeService created");
     }
 }

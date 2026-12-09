@@ -18,7 +18,7 @@ public class IndexModel : PageModel
     public void OnGet()
     {
         //Console.WriteLine("Get called");
-        CurrentTime = time.CurrentTime();
+        CurrentTime = time.CurrentTime;
         logger.LogInformation("Get called");
     }
 }
