@@ -1,7 +1,7 @@
 public class PersonDbJson : IPersonDb
 {
     private List<Person> PersonList { get; set; } = new List<Person>();
-    public PersonDbJson()
+    public PersonDbJson(IConfiguration configuration, ILogger<PersonDbJson> logger)
     {
         var json = System.IO.File.ReadAllText("data/person.json");
         var persons = System.Text.Json.JsonSerializer.Deserialize<List<Person>>(json); 
