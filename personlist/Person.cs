@@ -14,3 +14,8 @@ public class Person
     [JsonPropertyName("email")]
     public string Email { get; set; } = "";
 }
+
+public class TablePerson
+{
+    public List<Person> value { get; set; } = new List<Person>();
+}

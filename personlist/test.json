@@ -1,0 +1,32 @@
+{
+    "odata.metadata": "https://thudwsys.table.core.windows.net/$metadata#person",
+    "value": [
+        {
+            "odata.etag": "W/\"datetime'2026-12-09T09%3A01%3A21.3409014Z'\"",
+            "PartitionKey": "dwsys",
+            "RowKey": "1",
+            "Timestamp": "2026-12-09T09:01:21.3409014Z",
+            "name": "John Doe",
+            "age": 30,
+            "email": "johndoe@example.com"
+        },
+        {
+            "odata.etag": "W/\"datetime'2026-12-09T09%3A01%3A58.1770082Z'\"",
+            "PartitionKey": "dwsys",
+            "RowKey": "2",
+            "Timestamp": "2026-12-09T09:01:58.1770082Z",
+            "name": "Jane Smith",
+            "age": 25,
+            "email": "janesmith@example.com"
+        },
+        {
+            "odata.etag": "W/\"datetime'2026-12-09T09%3A02%3A33.1735684Z'\"",
+            "PartitionKey": "dwsys",
+            "RowKey": "3",
+            "Timestamp": "2026-12-09T09:02:33.1735684Z",
+            "name": "Alice Johnson",
+            "age": 28,
+            "email": "alicejohnson@example.com"
+        }
+    ]
+}
