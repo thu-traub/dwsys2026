@@ -2,7 +2,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
-builder.Services.AddSingleton<IPersonDb, PersonDbJson>();
+builder.Services.AddSingleton<IPersonDb, PersonDbTable>();
 
 var app = builder.Build();
 
